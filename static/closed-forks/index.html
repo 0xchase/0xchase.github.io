@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Closed Forks and Future Records</title>
+<meta name="theme-color" content="#ffffff">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="blog.css?v=30">
+</head>
+<body>
+
+<article>
+
+<header class="title">
+  <h1>Closed Forks and Future Records</h1>
+  <p class="wordcount"></p>
+</header>
+
+<nav class="toc squircle" aria-label="Contents"><p class="toc-label">Contents</p><ol>
+  <li><a href="#introduction"><span>1</span>Introduction</a></li>
+  <li><a href="#past-hypothesis"><span>2</span>The Past Hypothesis</a></li>
+  <li class="sub"><a href="#record-inference"><span>2.1</span>Explaining the epistemic arrow with records</a></li>
+  <li class="sub"><a href="#record-asymmetry"><span>2.2</span>Explaining the record asymmetry</a></li>
+  <li><a href="#fork-asymmetry"><span>3</span>Fork Asymmetry</a></li>
+  <li><a href="#records-as-information"><span>4</span>Records as Information</a></li>
+  <li class="sub"><a href="#mutual-information"><span>4.1</span>Mutual Information</a></li>
+  <li class="sub"><a href="#conditional-mutual-information"><span>4.2</span>Conditional Mutual Information</a></li>
+  <li><a href="#closed-forks"><span>5</span>Closed Forks</a></li>
+  <li class="sub"><a href="#metastable-systems"><span>5.1</span>Metastable Systems</a></li>
+  <li class="sub"><a href="#homeostatic-systems"><span>5.2</span>Homeostatic Systems</a></li>
+  <li class="sub"><a href="#homeorhetic-systems"><span>5.3</span>Homeorhetic Systems</a></li>
+  <li><a href="#conclusion"><span>6</span>Conclusion</a></li>
+</ol></nav>
+
+<h2 id="introduction"><span class="n">1</span>Introduction</h2>
+
+<p>Everyday life affords us very different epistemic access to the past than to the future. My knowledge of the past includes specific and wide-ranging facts, such as how I spent last weekend, the results of the last U.S. presidential election, and the date the Allied forces invaded Normandy. Were I to make equally detailed claims about the future, they would rightly be met with skepticism. This epistemic asymmetry is one of several familiar “arrows of time” that recent literature has identified <a class="cite" href="#ref-albert2000"></a><a class="cite" href="#ref-loewer2012"></a><a class="cite" href="#ref-stradis2021"></a>, alongside asymmetries of counterfactual dependence, causation, and intervention. They can seem so prosaic as to need no explanation at all.</p>
+
+<p>Though temporal asymmetries thoroughly shape ordinary experience, explaining them is far more subtle than it may first appear. The primary obstacle is that nearly all plausible candidates for the fundamental laws of physics are time-symmetric, and so cannot by themselves explain temporally directed phenomena. Perhaps the most fundamental arrow of time, the increase of entropy under the second law, faces the same obstacle, but here there is a familiar answer: entropy increases toward the future because it was low in the past, and that is accounted for by a boundary condition rather than by the laws. A promising strategy, then, is to explain the other arrows in terms of the entropic arrow, and so ultimately in terms of that boundary condition. The most influential version of this strategy is due to David Albert and Barry Loewer, who take the boundary condition to be the Past Hypothesis <a class="cite" href="#ref-albert2000"></a><a class="cite" href="#ref-loewer2007"></a>. Their account has drawn both criticism <a class="cite" href="#ref-elga2001"></a><a class="cite" href="#ref-frisch2005"></a><a class="cite" href="#ref-earman2006"></a> and revision <a class="cite" href="#ref-loewer2012"></a><a class="cite" href="#ref-albert2015"></a><a class="cite" href="#ref-stradis2021"></a>.</p>
+
+<p>Albert and Loewer introduce the concept of records to explain the epistemic arrow. Much of what we know about the past we know from present traces of it, such as memories, photographs, and footprints, while the future seems to leave no comparable traces. The asymmetry of epistemic access then becomes an asymmetry of records. Albert explains this through what he calls the ready-state model. On this model, inferring a past event from a present record requires a still earlier ready state, and the regress of ready states ends in the Past Hypothesis <a class="cite" href="#ref-albert2000"></a>. I think this picture gets something right, but it leaves unexplained how exactly the Past Hypothesis underpins the record asymmetry.</p>
+
+<p>One way to fill this gap, developed by <a class="cite narr" href="#ref-stradis2021"></a>, appeals to the fork asymmetry, <a class="cite narr poss" href="#ref-reichenbach1956"></a> observation that correlated events are typically screened off by some earlier event but seldom by a later one. Since a record is correlated with the event it records, an asymmetry in how correlations are screened off could underwrite an asymmetry of records. I agree that the Past Hypothesis underwrites records by way of the fork asymmetry, but I'll give a somewhat different account of how it grounds the record asymmetry, one that resolves some ambiguities that must be settled to fully underwrite the epistemic arrow. I'll further argue that Stradis's neutrality about probability keeps his account from reaching other arrows, such as the asymmetry of influence, and risks epistemicizing them. Given the probabilities of Albert and Loewer's Mentaculus, however, it extends to influence as well.</p>
+
+<p>This account of records also helps explain what we know about the future. Albert and others treat this knowledge mostly as a matter of prediction, in which we infer what will happen from the present state of the world and the laws that govern it <a class="cite" href="#ref-albert2000"></a>. I'll argue that much of what we know about the future doesn't come from prediction. Instead, the world sometimes contains closed forks, where correlated events at one time are screened off by a later event as well as an earlier one. These events function as records of the future. Understanding the fork asymmetry explains when such records arise and in what ways they are limited compared to records of the past.</p>
+
+<p>Section 2 introduces the Past Hypothesis and shows how, on its own, it underspecifies the record asymmetry. Section 3 turns to the fork asymmetry, reviewing Stradis's derivation and giving an alternative one from the Past Hypothesis and the Statistical Postulate. Section 4 sets out the account of events and their representation that the rest of the paper relies on. Section 5 characterizes records in terms of conditional mutual information, which makes precise how the fork asymmetry grounds the record asymmetry. Section 6 turns to closed forks, showing how they allow present events to record future ones and how they arise in homeostatic systems.</p>
+
+<p>Throughout this paper I'll illustrate the key concepts with a simple particle simulation. It contains thousands of particles of six types, each drawn in its own colour, and its time-symmetric laws make nearby particles attract or repel one another with a strength that depends only on their types. Under these rules, the particles collect into cell-like clusters and other structures that look surprisingly lifelike. The simulation is a variant of <a href="https://github.com/tom-mohr/particle-life-app">Particle Life</a> with time-symmetric laws.</p>
+
+<figure>
+  <div class="media squircle"><video data-src="vid/hero.mp4?v=7" poster="vid/hero.jpg?v=7" width="1280" height="720" muted loop playsinline preload="none"></video></div>
+  <figcaption class="center">Example particle life simulation</figcaption>
+</figure>
+
+<h2 id="past-hypothesis"><span class="n">2</span>The Past Hypothesis</h2>
+
+<p>According to the second law of thermodynamics, the entropy of an isolated system never decreases. Statistical mechanics was later developed in part to provide a microphysical foundation for this and the other thermodynamic laws, and physicists came to understand these laws as statistical. Because vastly more microstates correspond to high-entropy macrostates than to low-entropy ones, systems are overwhelmingly likely to evolve toward ever higher entropy, culminating in the equilibrium macrostate. On the statistical understanding, then, the entropy of an isolated system is only overwhelmingly likely to increase.</p>
+
+<p>On cursory examination, there's a striking correspondence between familiar temporally directed processes and entropy-increasing ones. Glass objects shatter when dropped but do not unshatter. Gases spread through their containers but do not spontaneously collect in one corner. This correspondence suggests a tempting solution, which is to ground the other arrows of time in the second law. Whatever physical example of these arrows we consider, whether a camera recording a video or the biochemical process of forming a memory, we find an entropy-increasing process. By the second law, then, such processes can only happen toward the future. Case closed.</p>
+
+<p>Statistical mechanics can help us see why this explanation fails. Take a system in some low-entropy macrostate and consider the microstates compatible with it. If we evolve these microstates forward in time, almost all of them end up in higher-entropy macrostates. If we evolve them backward, almost all of them end up in higher-entropy macrostates as well. Given only its present macrostate, then, the system is just as likely to have come from higher entropy as to be headed toward it, so the statistical law cannot by itself determine the direction of the arrow. This symmetry is inherited from the underlying dynamics, since nearly all our candidates for the fundamental laws of physics are time-symmetric. Yet the increase of entropy picks out a direction. Appealing to laws alone therefore cannot explain even the entropic arrow, much less the asymmetries of epistemic access, influence, and so on.</p>
+
+<figure>
+  <div class="media squircle"><video data-src="vid/gradient_long.mp4?v=5" poster="vid/gradient_long.jpg?v=5" width="1920" height="1080" muted loop playsinline preload="none"></video></div>
+  <figcaption>The spacetime block from its first step until it reaches equilibrium.</figcaption>
+</figure>
+
+<p>If time-symmetric laws cannot explain the entropic arrow, the explanation must lie in the boundary conditions. To explain the entropic arrow, Albert and Loewer posit, in addition to the laws, that the universe began in a low-entropy macrostate, a posit they call the “Past Hypothesis” <a class="cite" href="#ref-albert2000"></a>. They pair it with the Statistical Postulate, which assigns a uniform probability over the microstates compatible with that initial macrostate. Together these rule out the multitude of histories in which entropy increases toward the past, and so underwrite the entropic arrow. I accept their account as far as it goes, but it's less clear to what extent this strategy can explain the other arrows.</p>
+
+<h3 id="record-inference"><span class="n">2.1</span>Explaining the epistemic arrow with records</h3>
+
+<p>Consider first the epistemic arrow. <a class="cite narr" href="#ref-albert2000"></a> observes that we come to know about the future and the past by very different procedures. Toward the future, he says, we rely largely on prediction: we take the present macrostate, place the Statistical Postulate's uniform distribution over the microstates compatible with it, and evolve that distribution forward to assign probabilities to future macrostates. I think we also rely substantially on a different procedure to learn about the future, but I'll return to this in Section 5. The same procedure could be run toward the past, in what we might call retrodiction. Yet although we do something like prediction to learn about the future, we rarely if ever use retrodiction to learn about the past. Most of what we know about the past comes instead from records. I know what I ate yesterday by recalling it, and I know about the invasion of Normandy from old documents and photographs. Since we learn about the past mostly through records rather than retrodiction, explaining the epistemic arrow largely comes down to explaining the record asymmetry, that is, why there are records of the past but not of the future.</p>
+
+<p>On Albert and Loewer's framework, the probability of any proposition about the history of the universe is fixed by the Past Hypothesis, the present macrostate and the Statistical Postulate. Take the initial microstates that the Past Hypothesis allows and that evolve into the present macrostate. The probability of the proposition is the proportion of them, by volume, whose histories satisfy it. <a class="cite narr" href="#ref-stradis2024"></a> calls this the Updated Mentaculus. Probabilities for the future are defined in the same way as probabilities for the past, so any asymmetry in our inferences must be an asymmetry in the probabilities themselves.</p>
+
+<p><a class="cite narr" href="#ref-albert2000" data-loc="ch. 6"></a> analyzes inference from records in terms of three times. A present state of a recording system is evidence of an earlier event only if the system was properly prepared at a still earlier time, in what Albert calls its ready state. The inference is therefore from two states of the system, before and after, to the event between them.</p>
+
+<figure class="records">
+  <div class="records-heads"><span>ready state</span><span>inferred event</span><span>present state</span></div>
+  <div class="records-row" id="records-carry">
+    <div class="records-grid">
+      <div class="media squircle"><img src="fig/records/carry_1_ready.png?v=5" alt="" loading="lazy"></div>
+      <div class="media squircle"><video data-src="vid/records/carry_1_event.mp4?v=2" poster="vid/records/carry_1_event.jpg?v=2" width="640" height="480" muted loop playsinline preload="none"></video></div>
+      <div class="media squircle"><img src="fig/records/carry_1_present.png?v=5" alt="" loading="lazy"></div>
+    </div>
+    <p class="records-cap">A creature picks up particles from a structure it runs into.</p>
+  </div>
+  <div class="records-row" id="records-trail">
+    <div class="records-grid">
+      <div class="media squircle"><img src="fig/records/trail_1_ready.png?v=5" alt="" loading="lazy"></div>
+      <div class="media squircle"><video data-src="vid/records/trail_1_event.mp4?v=2" poster="vid/records/trail_1_event.jpg?v=2" width="640" height="480" muted loop playsinline preload="none"></video></div>
+      <div class="media squircle"><img src="fig/records/trail_1_present.png?v=5" alt="" loading="lazy"></div>
+    </div>
+    <p class="records-cap">Objects moving through a gas leave an empty trail behind them.</p>
+  </div>
+</figure>
+
+<p>How much the present state raises the probability of the event depends on how much more probable that state is with the event than without, given the ready state. Nothing in this picks out a direction of time. Were a future ready state as accessible to us as a past one, a present state could be a record of an event between now and that future time. The asymmetry must therefore be that the ready states available to us are in the past, and explaining that fact is what Albert and Loewer's account is meant to do.</p>
+
+<h3 id="record-asymmetry"><span class="n">2.2</span>Explaining the record asymmetry</h3>
+
+<p>Albert and Loewer hold that the Past Hypothesis also explains the record asymmetry. In the first instance, it is what makes our records trustworthy. Without it, the reasoning that makes entropy likely to increase toward the future would apply just as well toward the past, and our records would most likely be random fluctuations rather than traces of the events they seem to record. Albert calls this result a “full-blown skeptical catastrophe” <a class="cite" href="#ref-albert2000" data-loc="p. 116"></a>. But as <a class="cite narr" href="#ref-stradis2021"></a> points out, ruling out this catastrophe does not yet explain why our records are only of the past. To explain that, Albert and Loewer appeal to the way the Past Hypothesis distributes probability over macrohistories <a class="cite" href="#ref-stradis2024"></a>. Because the initial macrostate occupies so small a region of phase space, conditioning on it along with the present macrostate concentrates probability on relatively few possible pasts while leaving it spread across many possible futures. Records let us exploit this asymmetry. Together with the initial state, a present record picks out which of the few probable pasts actually occurred, whereas nothing comparable narrows down the future.</p>
+
+<figure class="playbar">
+  <div class="media squircle"><video data-src="vid/past_split.mp4?v=5" poster="vid/past_split.jpg?v=5" width="1920" height="1080" muted loop playsinline preload="none"></video></div>
+  <figcaption>Two particle life simulations, one playing forward and the other backward, which their low-entropy boundary condition makes easy to tell apart.</figcaption>
+</figure>
+
+<p>Albert connects records to this asymmetry through a regress of ready states. A footprint in the sand, for instance, shows that someone walked across the beach only if the sand was smooth before they did. But how do we know that the sand was smooth? Typically from another record, such as a memory of the beach that morning, and that memory is reliable only if it too began from a ready state of its own. Every record we use to vouch for a ready state thus requires a still earlier one, and the regress leads back toward the beginning of the universe. On Albert and Loewer's account it ends at the initial state, the “mother of all ready states” <a class="cite" href="#ref-stradis2021"></a>. Because nothing precedes this state, we cannot learn of it from records. We instead accept it as the best explanation of why our records are reliable at all, and Albert and Loewer identify it with the low-entropy macrostate of the Past Hypothesis.</p>
+
+<p>The regress implies that the reliability of records must ultimately rest on the initial state, but not how the initial state underwrites it. As <a class="cite narr" href="#ref-stradis2021"></a> observes, Albert and Loewer never say what makes the initial state fit to serve as the mother of all ready states. It might be its low entropy, “certain further symmetry conditions” <a class="cite" href="#ref-loewer2007"></a>, or something else entirely. A further gap concerns the asymmetry itself. Conditional on the Past Hypothesis and the present macrostate, the Mentaculus assigns probabilities to future events just as it does to past ones, so its mere involvement yields no asymmetry. To end the regress, it must concentrate probability sharply over the past while leaving the future comparatively open <a class="cite" href="#ref-stradis2024"></a>. Albert and Loewer think it does so, and Loewer traces this concentration to the small volume of the initial macrostate. Trajectories must converge toward it in the past but are free to diverge toward the future. Stradis argues that this reasoning cuts both ways. The macrostates of the past had lower entropy and so occupy smaller regions of phase space, which makes them less likely to be shared by many trajectories rather than more. Nor can the concentration be grounded in the many records the present contains, since records are what it was meant to explain. The account therefore leaves open precisely the link between the Past Hypothesis and the record asymmetry that the regress was meant to supply.</p>
+
+<h2 id="fork-asymmetry"><span class="n">3</span>Fork Asymmetry</h2>
+
+<p>Albert and Loewer's regress implies that the reliability of records rests on the initial state, but it leaves open how the initial state underwrites it. <a class="cite narr" href="#ref-stradis2021"></a> proposes to fill this gap with the fork asymmetry, first described by <a class="cite narr" href="#ref-reichenbach1956"></a>. Since records are correlated with the events they record, this asymmetry may underlie the asymmetry of records. Stradis develops the proposal in response to an objection from <a class="cite narr" href="#ref-arntzenius1990"></a>. In this section I outline his account and then give a different response to the objection, deriving the fork asymmetry from the Past Hypothesis and the Statistical Postulate. This derivation makes clearer what role the Past Hypothesis plays in underwriting the record asymmetry, and it will later help make sense of closed forks and records of the future.</p>
+
+<p>The fork asymmetry concerns the statistical relationships between events at different times. Given two events that are correlated, sometimes there will be a third that fully accounts for the correlation, in the sense that the two are no longer correlated conditional on whether it occurs. The third event is then said to screen off the correlation. More precisely, an event \(C\) screens off a correlation between \(X_1\) and \(X_2\) if they are independent both given \(C\) and given \(\neg C\). If \(C\) also raises the probability of each, <a class="cite narr" href="#ref-reichenbach1956"></a> calls the three events a conjunctive fork. The fork asymmetry is the observation that correlated events are often screened off by an earlier event but almost never by a later one, so that conjunctive forks open toward the future but seldom toward the past.</p>
+
+<p>Formally, a conjunctive fork is defined by:</p>
+
+<div class="eq">\[ \begin{alignedat}{2}
+  P(X_1\cap X_2) &amp;&gt; P(X_1)\,P(X_2) &amp;&amp; \qquad\htmlClass{eq-note}{\text{(positive correlation)}} \\
+  P(X_1\cap X_2\mid C) &amp;= P(X_1\mid C)\,P(X_2\mid C) &amp;&amp; \qquad\htmlClass{eq-note}{\text{(screened off by $C$)}} \\
+  P(X_1\cap X_2\mid\neg C) &amp;= P(X_1\mid\neg C)\,P(X_2\mid\neg C) &amp;&amp; \qquad\htmlClass{eq-note}{\text{(screened off by $\neg C$)}} \\
+  P(X_1\mid C) &amp;&gt; P(X_1\mid\neg C) &amp;&amp; \qquad\htmlClass{eq-note}{\text{($C$ raises the probability of $X_1$)}} \\
+  P(X_2\mid C) &amp;&gt; P(X_2\mid\neg C) &amp;&amp; \qquad\htmlClass{eq-note}{\text{($C$ raises the probability of $X_2$)}}
+\end{alignedat} \]</div>
+
+<p>For example, suppose two neighboring lawns are both wet in the morning. Their wetness is correlated, because rain the previous night raises the probability that each is wet. Conditional on whether it rained, however, the wetness of one lawn makes no difference to the probability that the other is wet. The rain screens off the correlation, and together with the two wet lawns it forms a conjunctive fork that opens toward the future. Now suppose that wet grass raises the probability that a mower used on both lawns will clog later in the day. The wetness of either lawn raises the probability of a clog, but conditional on whether the mower clogs, the two lawns remain correlated. Given a clog, for instance, one lawn's being dry makes it more likely that the other was wet. The later event fails to screen off the correlation, so there is no conjunctive fork opening toward the past.</p>
+
+<figure class="forks">
+  <div class="forks-grid">
+    <div class="fk-head">unconditioned</div>
+    <div class="fk-head">given the rain</div>
+    <div class="fk-head">given the clog</div>
+    <div class="fk-cell"><svg viewBox="0 0 300 150" aria-hidden="true"><line class="fk-edge" x1="54.1" y1="69.8" x2="135.9" y2="39.2"/><line class="fk-edge" x1="54.1" y1="80.2" x2="135.9" y2="110.8"/><line class="fk-edge" x1="164.1" y1="39.2" x2="245.9" y2="69.8"/><line class="fk-edge" x1="164.1" y1="110.8" x2="245.9" y2="80.2"/><line class="fk-link dep" x1="150.0" y1="49.0" x2="150.0" y2="101.0"/><text class="fk-letter" x="40" y="75" dy="0.35em">C</text><text class="fk-word" x="40" y="101" dy="0.35em">rain</text><text class="fk-letter" x="150" y="34" dy="0.35em">X<tspan class="fk-sub" dy="0.3em">1</tspan></text><text class="fk-word" x="150" y="10" dy="0.35em">lawn</text><text class="fk-letter" x="150" y="116" dy="0.35em">X<tspan class="fk-sub" dy="0.3em">2</tspan></text><text class="fk-word" x="150" y="142" dy="0.35em">lawn</text><text class="fk-letter" x="260" y="75" dy="0.35em">D</text><text class="fk-word" x="260" y="101" dy="0.35em">clog</text></svg></div>
+    <div class="fk-cell"><svg viewBox="0 0 300 150" aria-hidden="true"><line class="fk-edge" x1="54.1" y1="69.8" x2="135.9" y2="39.2"/><line class="fk-edge" x1="54.1" y1="80.2" x2="135.9" y2="110.8"/><line class="fk-edge" x1="164.1" y1="39.2" x2="245.9" y2="69.8"/><line class="fk-edge" x1="164.1" y1="110.8" x2="245.9" y2="80.2"/><line class="fk-link ind" x1="150.0" y1="49.0" x2="150.0" y2="101.0"/><circle class="fk-given" cx="40" cy="75" r="15"/><text class="fk-letter" x="40" y="75" dy="0.35em">C</text><text class="fk-word" x="40" y="101" dy="0.35em">rain</text><text class="fk-letter" x="150" y="34" dy="0.35em">X<tspan class="fk-sub" dy="0.3em">1</tspan></text><text class="fk-word" x="150" y="10" dy="0.35em">lawn</text><text class="fk-letter" x="150" y="116" dy="0.35em">X<tspan class="fk-sub" dy="0.3em">2</tspan></text><text class="fk-word" x="150" y="142" dy="0.35em">lawn</text><text class="fk-letter" x="260" y="75" dy="0.35em">D</text><text class="fk-word" x="260" y="101" dy="0.35em">clog</text></svg></div>
+    <div class="fk-cell"><svg viewBox="0 0 300 150" aria-hidden="true"><line class="fk-edge" x1="54.1" y1="69.8" x2="135.9" y2="39.2"/><line class="fk-edge" x1="54.1" y1="80.2" x2="135.9" y2="110.8"/><line class="fk-edge" x1="164.1" y1="39.2" x2="245.9" y2="69.8"/><line class="fk-edge" x1="164.1" y1="110.8" x2="245.9" y2="80.2"/><line class="fk-link dep" x1="150.0" y1="49.0" x2="150.0" y2="101.0"/><text class="fk-letter" x="40" y="75" dy="0.35em">C</text><text class="fk-word" x="40" y="101" dy="0.35em">rain</text><text class="fk-letter" x="150" y="34" dy="0.35em">X<tspan class="fk-sub" dy="0.3em">1</tspan></text><text class="fk-word" x="150" y="10" dy="0.35em">lawn</text><text class="fk-letter" x="150" y="116" dy="0.35em">X<tspan class="fk-sub" dy="0.3em">2</tspan></text><text class="fk-word" x="150" y="142" dy="0.35em">lawn</text><circle class="fk-given" cx="260" cy="75" r="15"/><text class="fk-letter" x="260" y="75" dy="0.35em">D</text><text class="fk-word" x="260" y="101" dy="0.35em">clog</text></svg></div>
+  </div>
+  <div class="fk-foot"><span><svg viewBox="0 0 24 8"><line class="fk-link dep" x1="1" y1="4" x2="23" y2="4"/></svg>correlated</span><span><svg viewBox="0 0 24 8"><line class="fk-link ind" x1="1" y1="4" x2="23" y2="4"/></svg>independent</span></div>
+</figure>
+
+<p>In a conjunctive fork, the two later events behave much like records of the earlier one. Since \(C\) raises the probability of \(X_1\) and of \(X_2\), each of them in turn raises the probability of \(C\):</p>
+
+<div class="eq">\[ P(C\mid X_1)&gt;P(C) \quad\text{and}\quad P(C\mid X_2)&gt;P(C). \]</div>
+
+<p>Taken individually, however, these may be weak records, since each might raise the probability of \(C\) only slightly. Yet one of the most striking features of records is that they often make past events nearly certain, which records this weak could not explain. <a class="cite narr" href="#ref-stradis2021" data-loc="§3"></a> points out that an event typically leaves many more than two such traces. Because the traces are independent conditional on \(C\) and on \(\neg C\), each makes its own contribution, and together they can make \(C\) nearly certain even when no single trace comes close. A single wet blade of grass makes rain only slightly more probable, but a soaked lawn, wet streets and full gutters together make it nearly certain. This picture shows how the fork asymmetry could ground the record asymmetry, but it doesn't yet explain why the fork asymmetry itself holds. That question becomes pressing in light of a major objection, which I turn to next before developing the account in a somewhat different form from Stradis's.</p>
+
+<p><a class="cite narr" href="#ref-arntzenius1990"></a> presents an argument that the fork asymmetry cannot be temporally directed in general. Under deterministic and reversible laws, the microstate at any one time fixes the microstate at every earlier and later time. Suppose events are sets of microstates. Then for any event at one time there is an event at any other time consisting of exactly the microstates into which the first evolves, or from which it evolved. The two events occur together in every possible history, so they bear exactly the same statistical relationships to all other events. It follows that whenever an earlier event screens off a correlation between two later events, some still later event screens it off as well. Return to the rain and the two lawns. Take the set of microstates, at some time after the lawns are wet, that evolved from microstates in which it rained the previous night. Being in that set is a later event that occurs exactly when the rain did, so conditioning on it screens off the correlation between the lawns just as conditioning on the rain does. If any set of microstates counts as an event, then, every conjunctive fork opening toward the future is matched by one opening toward the past.</p>
+
+<p>Stradis's account evades this concern by restricting the fork asymmetry to observable macroscopic events. As macroscopic systems evolve, they generally acquire increasingly complicated microscopic determinants that no longer correspond to observable events. To explain the temporal asymmetry, Stradis introduces two assumptions. Initial Low Latency says that the initial state of the universe contained very few microscopic correlations capable of subsequently producing observable correlations. The Scrambler Assumption says that observable correlations become unobservable only by passing through a screening off event. For example, suppose two lawns are wet in the morning. We could imagine that the initial microstate of the universe was arranged in such a way that the lawns would become wet entirely through separate processes, without any macroscopic cause. Initial Low Latency says that such hidden correlations, which eventually manifest in observable correlations, were exceedingly rare in the initial state. The Scrambler assumption says that if we trace the correlation between wet lawns backwards in time, it must remain observable until we encounter an event that screens it off, such as rain the previous night. Without such an event, we would eventually arrive at a hidden correlation in the initial state, contrary to Initial Low Latency. But there is no corresponding restriction on the final state, so tracing the correlation forward in time need not reveal another screening event.</p>
+
+<p>Stradis proposes the Scrambler Assumption as a postulate. He argues for Initial Low Latency on the grounds that microstates with many latent correlations would require an extraordinarily precise coordination of microscopic circumstances, and so would be highly atypical. I think a simpler explanation is available. It needs neither assumption, only a premise already required to explain the entropic arrow.</p>
+
+<p>On Albert's account we predict by taking the uniform distribution over the microstates compatible with the present macrostate and evolving it forward. The premise is that this gives the right probabilities for later macroscopic events. A macrostate is specified region by region, so under this distribution the microstates of separate regions are independent. Over a short interval, moreover, what happens in a region depends only on that region and its immediate surroundings. It follows that, given the present macrostate, what happens next in one region is independent of what happens next in a separate one.</p>
+
+<p>Apply this to the two lawns. Each lawn has its own surroundings, the air and cloud above it. Given the macrostate of both surroundings shortly before morning, whether one lawn is wet is independent of whether the other is. That macrostate therefore screens off the correlation between the lawns, and the lawns can be correlated only if the states of their surroundings were correlated. The same reasoning applies to the surroundings a little earlier, and again before that. Going back, the regions involved grow until they overlap, and the storm that rained on both lawns is in the overlap. If they never overlapped, the correlation would have to be present in the initial macrostate.</p>
+
+<p>So an observable correlation has observable precursors at every earlier time, which is what Stradis's two assumptions were introduced to establish. No restriction on latent correlations in the initial microstate is needed, because such correlations make no difference to the probabilities of later macroscopic events.</p>
+
+<p>The argument cannot be run toward the future. The uniform distribution over a macrostate gives the wrong probabilities for earlier events, so nothing makes the two wet lawns independent given a later macrostate. Often no later event can screen them off at all. If a later event is independent of the wetness of one lawn, it cannot screen that lawn off from the other, since the two lawns would then be independent. As a system approaches equilibrium, its macrostate becomes independent of what happened in it earlier. By the afternoon both lawns are dry whether or not it rained.</p>
+
+<p>A later event can screen off the correlation only if it remains correlated with the wetness of the two lawns, as a lasting record of the rain would. I return to cases of this kind below, as closed forks.</p>
+
+<h2 id="records-as-information"><span class="n">4</span>Records as Information</h2>
+
+<p>The fork asymmetry may explain why a past event is often nearly certain given its records. Though a single record may raise the probability of an event only slightly, many records can raise it much further if they are independent of one another given the event. To make this precise, and to ask what the correlation depends on and why it is greater for past events than for future ones, we need a measure of the correlation between a record and an event. <a class="cite narr" href="#ref-stradis2021"></a>, following <a class="cite narr" href="#ref-reichenbach1956"></a>, states the fork asymmetry in terms of equalities and inequalities between conditional probabilities. I'll generalize it in terms of mutual information, which gives the degree of a correlation rather than only whether there is a record or not. Stating it this way also makes clearer how the fork asymmetry is connected to the entropic arrow.</p>
+
+<h3 id="mutual-information"><span class="n">4.1</span>Mutual Information</h3>
+
+<p>Mutual information is defined in terms of entropy. The entropy \(H(E)\) of an event is a function of its probability. It is one bit when the probability is one half, and it falls to zero as the probability approaches zero or one. The conditional entropy \(H(E \mid R)\) is the entropy of \(E\) given each value of \(R\), averaged over those values. The mutual information between \(E\) and \(R\) is the difference:</p>
+
+<div class="eq">\[ I(E;R) = H(E) - H(E \mid R). \]</div>
+
+<p>It is zero when \(E\) and \(R\) are independent, and equal to \(H(E)\) when \(R\) occurs exactly when \(E\) does. For example, let \(E\) be rain on a given night and \(R\) the wetness of a lawn the next morning. Suppose it rains on half of all nights, and that the lawn is wet nine times in ten if it rained and one time in ten if it didn't. Then the rain has one bit of entropy, and the lawn has about half a bit of mutual information with it. A lawn like this one is a weak record, but several such lawns can together come close to the full bit, provided they are independent of one another given whether it rained. In that case each wet lawn multiplies the odds of rain by nine, whatever the other lawns show. Three wet lawns make rain more than seven hundred times as likely as not. If the lawns were correlated given the rain, each further lawn would change the odds by less.</p>
+
+<h3 id="conditional-mutual-information"><span class="n">4.2</span>Conditional Mutual Information</h3>
+
+<p>Mutual information concerns the correlation between two events. The fork asymmetry, however, concerns whether two correlated events are independent given a third. For that we need mutual information conditional on the third event. The conditional mutual information \(I(X_1;X_2 \mid C)\) is the mutual information between \(X_1\) and \(X_2\) computed with every probability conditional on \(C\):</p>
+
+<div class="eq">\[ I(X_1;X_2 \mid C) = H(X_1 \mid C) - H(X_1 \mid X_2, C). \]</div>
+
+<p>It is zero just in case \(X_1\) and \(X_2\) are independent both given \(C\) and given \(\neg C\), which is the condition for \(C\) to screen off their correlation. When it is small but not zero, \(C\) screens off the correlation only in part, and the conditional mutual information is the degree of correlation that remains.</p>
+
+<p>The correlation between a record and its event usually holds only given a further event, the state of the recording system at a still earlier time, called its ready state. A seismograph, for example, marks tremors on a roll of paper. A mark \(R\) on the paper is correlated with an earlier tremor \(E\) only given the ready state \(Q\), in which the needle was at rest and the paper blank. Without \(Q\), the mark might have been on the paper before the tremor occurred. So a present state \(R\) records an earlier event \(E\), relative to a ready state \(Q\), to the degree that \(I(E;R \mid Q)\) is high.</p>
+
+<p>A ready state must be one in which the recording system has low entropy. The tremor changes the state of the paper by a reversible process, and a reversible process cannot lower the paper's entropy. If the paper began at its maximum entropy, with every arrangement of marks equally probable, it would remain there whether or not the tremor occurred, and its state would be independent of the tremor. The paper can be correlated with the tremor only to the extent that it began below its maximum entropy, as blank paper does.</p>
+
+<p>Each low-entropy ready state itself needs explaining. A recording system is below its maximum entropy because of an earlier low-entropy state, which needs explaining in turn, and so on back to the initial macrostate. The Past Hypothesis ends the regress by positing that this macrostate had low entropy, which makes it the mother of all ready states. So a single record requires a low-entropy ready state, and such ready states are in the past.</p>
+
+<p>What remains to be explained is why many records of a past event can together make it nearly certain, while records of a future event cannot. Take present records of an earlier event \(E\), such as the wet lawns. They are in separate regions, so by the argument given for the lawns an earlier state screens off the correlations among them. If the records are independent of the rest of that state given \(E\), they are independent of one another given \(E\), and each multiplies the odds of \(E\) as each wet lawn did.</p>
+
+<p>Now take present records of a later event \(D\). The argument does not apply toward the future, so \(D\) generally does not screen them off, and given \(D\) the records remain correlated with one another. Suppose they are independent of \(D\) given some earlier event \(C\). Then their joint mutual information with \(D\) is no greater than \(C\)'s:</p>
+
+<div class="eq">\[ I(D;R_1,\dots,R_k) \le I(D;C). \]</div>
+
+<p>In that case the records, however many, are together no more correlated with \(D\) than \(C\) is. I return to this in discussing closed forks.</p>
+
+<figure class="playbar">
+  <div class="tri-heads"><span>Microstate</span><span>Mutual Information</span><span>Conditional Mutual Information</span></div>
+  <div class="media squircle"><video data-src="vid/records_chain.mp4?v=6" poster="vid/records_chain.jpg?v=6" width="1920" height="1080" muted loop playsinline preload="none"></video></div>
+  <figcaption class="center">Particle life, with its mutual information and conditional mutual information.</figcaption>
+</figure>
+
+<p>The Mutual Information and Conditional Mutual Information panels show these quantities in the simulation. The first shows, for each place, the mutual information between its present surroundings and its wider surroundings at earlier times. It is high nearly everywhere, and highest at the clusters. The second, which shows how much dependence remains between neighbouring blocks once those earlier surroundings are given, is mostly faint. The earlier state screens off most present correlations between neighbouring regions, as the argument in Section 3 implies.</p>
+
+<p>This account explains two things that Stradis's does not. First, for Stradis the low entropy of the Past State is needed only to answer Loschmidt's objection and to allow macroscopic objects to exist, while the smoothness of the initial distribution "finishes the job" of explaining the record asymmetry <a class="cite" href="#ref-stradis2021" data-loc="p. 9526"></a>. Here the low entropy is needed for each record. A recording system at its maximum entropy has no mutual information with any event, so every record requires a low-entropy ready state, and the regress of such ready states ends in the Past Hypothesis.</p>
+
+<p>Second, Stradis explains the absence of records of the future by the absence of a later screener, since nothing in the final state corresponds to Initial Low Latency. That shows that a future event need not screen off its records, but not how much such records can be correlated with it. Here that amount is bounded by the mutual information of an earlier event, so records of the future cannot accumulate as records of the past do.</p>
+
+<h2 id="closed-forks"><span class="n">5</span>Closed Forks</h2>
+
+<p>So far we have considered conjunctive forks that open toward the future, in which an earlier event \(C\) screens off a correlation between \(X_1\) and \(X_2\), so that \(I(X_1;X_2 \mid C) = 0\). We have also seen why forks that open toward the past are seldom found. As a system approaches equilibrium, its macrostate becomes independent of what happened in it earlier, and a later event that is independent of one of two correlated events cannot screen it off from the other. We can now ask whether any conjunctive forks are closed, that is, whether the same correlated events can be screened off both by an earlier event and by a later one. We saw earlier that if any set of microstates counts as an event, every such fork is closed, since the set of microstates into which the earlier event evolves is a later event that screens off the same correlation. But whether this event occurs depends on just those fine details of the microstate, so it is not macroscopic. The question, then, is whether there are closed forks in which the later event is macroscopic. If there are, the correlated events would be related to it much as records are related to a past event, and so would be records of the future.</p>
+
+<p>One naive way to look for macroscopic closed forks is to note that many events are strongly correlated with their immediate past and future. For example, many macroscopic variables change slowly compared with the intervals over which we observe them, so the value of such a variable at one time makes it very probable that it had nearly the same value a short time before, and that it will have nearly the same value a short time after. Take a boulder at the bottom of a hill. Since boulders seldom move, it was very probably there yesterday, and its position today has high mutual information with its position yesterday. But the correlation is much weaker with its position a hundred days ago, and weaker still with its position a thousand days ago. However small the chance that the boulder moves on a given day, the further back we go, the more days there are on which it might have moved. So given only its position today, we may be quite uncertain whether it was at the bottom of the hill a hundred years ago.</p>
+
+<p>But suppose we had a photograph, known to have been taken a hundred years ago, that shows the boulder at the bottom of the hill. The photograph makes it nearly certain that the boulder was there then, though its position today does not. Each grain of the film is exposed by light from one small part of the scene, and so has only a small fraction of a bit of mutual information with what the scene was. Given the scene and the unexposed film, however, the noise in one grain is independent of the noise in any other, so that \(I(R_i;R_j \mid E) = 0\) for any two grains \(R_i\) and \(R_j\), where \(E\) is the scene. Their correlations with \(E\) therefore accumulate, and the millions of grains together have nearly all of the information in \(E\), which is why the photograph makes the scene nearly certain.</p>
+
+<p>Now suppose instead that we had a photograph taken yesterday that shows the boulder at the top of the hill. Given only its position today, we would be confident that it was at the bottom yesterday. But for the same reason, the grains of this photograph together have far more information about where the boulder was yesterday than its present position has, so we would conclude that it was at the top and has since rolled down. What is special about records, then, is not how strongly each part is correlated with the event, but that there are many parts, each correlated with the event at least a little, and that they are independent of one another given the event, so that their correlations with it accumulate.</p>
+
+<p>The most interesting kind of record of the future would have the structure of the photograph, and not just the correlation between a slowly changing variable and its own later values. There would have to be many present events that are each correlated at least a little with some later macroscopic event, and that are independent of one another given that event, so that their correlations with it accumulate. Correlated present events are usually screened off by some earlier event, but this isn't enough on its own. If that event also screens them off from the later event, they are together no more correlated with the later event than the earlier event is, however many of them there are, and in effect they are records of the earlier event. For them to be records of the later event, the later event must screen them off from one another as well, so that the present events, together with the events before and after them, form a macroscopic closed fork.</p>
+
+<h3 id="metastable-systems"><span class="n">5.1</span>Metastable Systems</h3>
+
+<p>A metastable system is one that stays in a state because leaving it takes more energy than ordinary disturbances supply. The state is not one of thermodynamic equilibrium, but it lasts far longer than the disturbances do. Once the system is in the state it is very probably still in it later, and it is seldom in the state later unless it was in it earlier. A gene is an example. Its sequence is fixed at conception and copied into nearly every cell, and altering it would mean breaking chemical bonds that are stable at body temperature, so it rarely changes over a lifetime. Suppose a person inherits a variant of the fibrillin gene (\(C\)). The variant affects several parts of the body separately, and by adulthood the person has a wide aorta, tall stature, long fingers and a displaced lens in one eye (\(X_1\) to \(X_4\)). No genetic test has yet been taken.</p>
+
+<figure class="closed-fork">
+  <div class="cf-cell"><svg viewBox="0 0 360 214" aria-hidden="true"><line class="fk-edge" x1="67.3" y1="89.0" x2="164.4" y2="33.0"/><line class="fk-edge" x1="195.6" y1="33.0" x2="292.7" y2="89.0"/><line class="fk-edge" x1="69.6" y1="95.2" x2="162.3" y2="77.4"/><line class="fk-edge" x1="197.7" y1="77.4" x2="290.4" y2="95.2"/><line class="fk-edge" x1="69.6" y1="102.8" x2="162.3" y2="120.6"/><line class="fk-edge" x1="197.7" y1="120.6" x2="290.4" y2="102.8"/><line class="fk-edge" x1="67.3" y1="109.0" x2="164.4" y2="165.0"/><line class="fk-edge" x1="195.6" y1="165.0" x2="292.7" y2="109.0"/><circle class="cf-end" stroke-dasharray="3 3" cx="50" cy="99.0" r="15"/><text class="fk-letter" x="50" y="99.0" dy="0.35em">C</text><text class="fk-word" x="50" y="127.0" dy="0.35em">variant</text><circle class="cf-end" cx="310" cy="99.0" r="15"/><text class="fk-letter" x="310" y="99.0" dy="0.35em">D</text><text class="fk-word" x="310" y="127.0" dy="0.35em">test result</text><text class="fk-letter" x="180" y="24" dy="0.35em">X<tspan class="fk-sub" dy="0.3em">1</tspan></text><text class="fk-word" x="180" y="45" dy="0.35em">wide aorta</text><text class="fk-letter" x="180" y="74" dy="0.35em">X<tspan class="fk-sub" dy="0.3em">2</tspan></text><text class="fk-word" x="180" y="95" dy="0.35em">tall stature</text><text class="fk-letter" x="180" y="124" dy="0.35em">X<tspan class="fk-sub" dy="0.3em">3</tspan></text><text class="fk-word" x="180" y="145" dy="0.35em">dislocated lens</text><text class="fk-letter" x="180" y="174" dy="0.35em">X<tspan class="fk-sub" dy="0.3em">4</tspan></text><text class="fk-word" x="180" y="195" dy="0.35em">long fingers</text></svg></div>
+</figure>
+
+<p>Each feature is weak evidence of the variant on its own, since most people who are tall or have long fingers don't have it. But the variant affects the eye, the heart and the skeleton by separate processes, so given whether it is present the features are nearly independent of one another. A later test (\(D\)) would screen them off as well. Because the sequence lasts, the test is positive in nearly every case in which the variant was inherited and in almost no other, so conditioning on the result differs little from conditioning on the variant. The features and the events before and after them therefore form a closed fork. Each feature raises the probability of a positive result whatever the others show, and a doctor who sees all four can be confident of the result before the test is taken.</p>
+
+<h3 id="homeostatic-systems"><span class="n">5.2</span>Homeostatic Systems</h3>
+
+<p>A homeostatic system keeps a quantity at a set value. When a disturbance changes the quantity, the system changes it back. A quantity set to a value is therefore very probably at that value later. Where the quantity would otherwise be different, its being at a value later also makes it very probable that it was set to that value. Consider a room whose heating is controlled by a thermostat. Suppose the thermostat was set to twenty degrees this winter morning (\(C\)), and that it logs the temperature every two hours. Doors have been left open and the afternoon sun has warmed the room, and each time the thermostat has brought the temperature back. It is now late afternoon, and the log has four entries near twenty degrees (\(X_1\) to \(X_4\)).</p>
+
+<figure class="closed-fork">
+  <div class="cf-cell"><svg viewBox="0 0 360 214" aria-hidden="true"><line class="fk-edge" x1="67.3" y1="89.0" x2="164.4" y2="33.0"/><line class="fk-edge" x1="195.6" y1="33.0" x2="292.7" y2="89.0"/><line class="fk-edge" x1="69.6" y1="95.2" x2="162.3" y2="77.4"/><line class="fk-edge" x1="197.7" y1="77.4" x2="290.4" y2="95.2"/><line class="fk-edge" x1="69.6" y1="102.8" x2="162.3" y2="120.6"/><line class="fk-edge" x1="197.7" y1="120.6" x2="290.4" y2="102.8"/><line class="fk-edge" x1="67.3" y1="109.0" x2="164.4" y2="165.0"/><line class="fk-edge" x1="195.6" y1="165.0" x2="292.7" y2="109.0"/><circle class="cf-end" cx="50" cy="99.0" r="15"/><text class="fk-letter" x="50" y="99.0" dy="0.35em">C</text><text class="fk-word" x="50" y="127.0" dy="0.35em">set to 20°</text><circle class="cf-end" cx="310" cy="99.0" r="15"/><text class="fk-letter" x="310" y="99.0" dy="0.35em">D</text><text class="fk-word" x="310" y="127.0" dy="0.35em">20° that evening</text><text class="fk-letter" x="180" y="24" dy="0.35em">X<tspan class="fk-sub" dy="0.3em">1</tspan></text><text class="fk-word" x="180" y="45" dy="0.35em">10:00</text><text class="fk-letter" x="180" y="74" dy="0.35em">X<tspan class="fk-sub" dy="0.3em">2</tspan></text><text class="fk-word" x="180" y="95" dy="0.35em">12:00</text><text class="fk-letter" x="180" y="124" dy="0.35em">X<tspan class="fk-sub" dy="0.3em">3</tspan></text><text class="fk-word" x="180" y="145" dy="0.35em">14:00</text><text class="fk-letter" x="180" y="174" dy="0.35em">X<tspan class="fk-sub" dy="0.3em">4</tspan></text><text class="fk-word" x="180" y="195" dy="0.35em">16:00</text></svg></div>
+</figure>
+
+<p>Someone who reads the log can be confident that the room will be at twenty degrees this evening (\(D\)). An entry near twenty degrees is far more probable if the thermostat was set to twenty than if it wasn't. Each entry departs from twenty by a small amount, according to what was cooling or warming the room at the time, and an open door at noon is independent of the sun at three. So given the setting the entries are nearly independent of one another. In winter a room is seldom at twenty degrees in the evening unless its thermostat was set to twenty, and a room whose thermostat is set to twenty is seldom at any other temperature. Conditioning on the evening temperature therefore differs little from conditioning on the setting, and the evening temperature screens off the entries as well. Each entry raises the probability that the room will be at twenty degrees this evening, and four of them raise it much further than one.</p>
+
+<h3 id="homeorhetic-systems"><span class="n">5.3</span>Homeorhetic Systems</h3>
+
+<p>A homeorhetic system is one that proceeds toward an end and corrects for disturbances along the way. A disturbance may change how the end is reached, but seldom whether it is reached. Once such a process has begun, the end is therefore very probable, and the end is seldom reached unless the process began. The construction of a building is an example. Suppose an architect has finalized a blueprint that specifies a mural on the wall of the lobby (\(C\)). Since then a permit has been issued, a contract signed, materials ordered and a loan approved, each by different people (\(X_1\) to \(X_4\)). The site is still empty. In the coming months a material specified for the frame may turn out to be unavailable. If so, the blueprint will be amended to use another (\(C'\)), and the work will continue from the amended blueprint through the foundation, the frame, the walls and the mural (\(Y_1\) to \(Y_4\)) until the building is finished (\(D\)).</p>
+
+<figure class="closed-fork">
+  <div class="cf-cell"><svg viewBox="0 0 620 214" style="max-width:756px" aria-hidden="true"><line class="fk-edge" x1="67.3" y1="89.0" x2="164.4" y2="33.0"/><line class="fk-edge" x1="195.6" y1="33.0" x2="292.7" y2="89.0"/><text class="fk-letter" x="180" y="24" dy="0.35em">X<tspan class="fk-sub" dy="0.3em">1</tspan></text><text class="fk-word" x="180" y="45" dy="0.35em">permit</text><line class="fk-edge" x1="69.6" y1="95.2" x2="162.3" y2="77.4"/><line class="fk-edge" x1="197.7" y1="77.4" x2="290.4" y2="95.2"/><text class="fk-letter" x="180" y="74" dy="0.35em">X<tspan class="fk-sub" dy="0.3em">2</tspan></text><text class="fk-word" x="180" y="95" dy="0.35em">contract</text><line class="fk-edge" x1="69.6" y1="102.8" x2="162.3" y2="120.6"/><line class="fk-edge" x1="197.7" y1="120.6" x2="290.4" y2="102.8"/><text class="fk-letter" x="180" y="124" dy="0.35em">X<tspan class="fk-sub" dy="0.3em">3</tspan></text><text class="fk-word" x="180" y="145" dy="0.35em">material orders</text><line class="fk-edge" x1="67.3" y1="109.0" x2="164.4" y2="165.0"/><line class="fk-edge" x1="195.6" y1="165.0" x2="292.7" y2="109.0"/><text class="fk-letter" x="180" y="174" dy="0.35em">X<tspan class="fk-sub" dy="0.3em">4</tspan></text><text class="fk-word" x="180" y="195" dy="0.35em">loan</text><line class="fk-edge" x1="327.3" y1="89.0" x2="424.4" y2="33.0"/><line class="fk-edge" x1="455.6" y1="33.0" x2="552.7" y2="89.0"/><text class="fk-letter" x="440" y="24" dy="0.35em">Y<tspan class="fk-sub" dy="0.3em">1</tspan></text><text class="fk-word" x="440" y="45" dy="0.35em">frame</text><line class="fk-edge" x1="329.6" y1="95.2" x2="422.3" y2="77.4"/><line class="fk-edge" x1="457.7" y1="77.4" x2="550.4" y2="95.2"/><text class="fk-letter" x="440" y="74" dy="0.35em">Y<tspan class="fk-sub" dy="0.3em">2</tspan></text><text class="fk-word" x="440" y="95" dy="0.35em">walls</text><line class="fk-edge" x1="329.6" y1="102.8" x2="422.3" y2="120.6"/><line class="fk-edge" x1="457.7" y1="120.6" x2="550.4" y2="102.8"/><text class="fk-letter" x="440" y="124" dy="0.35em">Y<tspan class="fk-sub" dy="0.3em">3</tspan></text><text class="fk-word" x="440" y="145" dy="0.35em">foundation</text><line class="fk-edge" x1="327.3" y1="109.0" x2="424.4" y2="165.0"/><line class="fk-edge" x1="455.6" y1="165.0" x2="552.7" y2="109.0"/><text class="fk-letter" x="440" y="174" dy="0.35em">Y<tspan class="fk-sub" dy="0.3em">4</tspan></text><text class="fk-word" x="440" y="195" dy="0.35em">mural</text><circle class="cf-end" cx="50" cy="99.0" r="15"/><text class="fk-letter" x="50" y="99.0" dy="0.35em">C</text><text class="fk-word" x="50" y="127.0" dy="0.35em">blueprint</text><circle class="cf-end" cx="310" cy="99.0" r="15"/><text class="fk-letter" x="310" y="99.0" dy="0.35em">C′</text><text class="fk-word" x="310" y="127.0" dy="0.35em">amended</text><circle class="cf-end" cx="570" cy="99.0" r="15"/><text class="fk-letter" x="570" y="99.0" dy="0.35em">D</text><text class="fk-word" x="570" y="127.0" dy="0.35em">building</text></svg></div>
+</figure>
+
+<p>Any one of the four preparations is weak evidence that the building will be finished, since permits and loans are also granted for buildings that are never built. But a delayed order has no effect on whether the permit is issued, so given the blueprint the preparations are nearly independent of one another. Buildings are seldom built without a blueprint, and because disturbances are corrected, a finalized blueprint is seldom abandoned. The finished building therefore screens off the preparations as the blueprint does, and someone who knows of all four can expect it to be completed.</p>
+
+<p>Knowing that the building will be finished, one can also infer events between now and then. The site is empty now and the lobby will have a mural on its wall, so at some time someone will paint it. Inference from a record has the same form, since there too an event is inferred from two states of a system, one before the event and one after. Here the later state is in the place of the ready state, and the present state is in the place of the record.</p>
+
+<h2 id="conclusion"><span class="n">6</span>Conclusion</h2>
+
+<p>I have argued that the record asymmetry can be explained by the fork asymmetry, and that the fork asymmetry can be derived from simpler assumptions than Stradis's. It follows from a premise already needed to explain the entropic arrow, without the Scrambler Assumption or Initial Low Latency. Stating the fork asymmetry in terms of mutual information shows how it is connected to the entropic arrow, since a record can have mutual information with an event only if its ready state had low entropy. It also shows how closed forks are possible. Present events are records of a later event when that event screens them off from one another, as an earlier event ordinarily does. I have described closed forks in metastable, homeostatic and homeorhetic systems. In each, a later event can be inferred from present events as a past event is inferred from its records, which is a different procedure from prediction.</p>
+
+<h2 id="references">References</h2>
+<ul class="refs">
+  <li id="ref-quine1975" data-cite="Quine 1975">W. V. Quine, “On the Individuation of Attributes,” in <i>The Logical Enterprise</i>, ed. Alan Ross Anderson, Ruth Barcan Marcus and R. M. Martin, Yale University Press, 1975, 3–13.</li>
+  <li id="ref-lewis1986" data-cite="Lewis 1986">David Lewis, “Events,” in <i>Philosophical Papers, Vol. II</i>, Oxford University Press, 1986, 241–269.</li>
+  <li id="ref-stalnaker1968" data-cite="Stalnaker 1968">Robert C. Stalnaker, “A Theory of Conditionals,” in <i>Studies in Logical Theory</i>, ed. Nicholas Rescher, Blackwell, 1968, 98–112.</li>
+  <li id="ref-lewis1973" data-cite="Lewis 1973">David Lewis, <i>Counterfactuals</i>, Blackwell, 1973.</li>
+  <li id="ref-lawvere1969" data-cite="Lawvere 1969">F. William Lawvere, “Diagonal Arguments and Cartesian Closed Categories,” in <i>Category Theory, Homology Theory and their Applications II</i>, Lecture Notes in Mathematics 92, Springer, 1969, 134–145.</li>
+  <li id="ref-albert2000" data-cite="Albert 2000">David Z. Albert, <i>Time and Chance</i>, Harvard University Press, 2000.</li>
+  <li id="ref-albert2015" data-cite="Albert 2015">David Z. Albert, <i>After Physics</i>, Harvard University Press, 2015.</li>
+  <li id="ref-loewer2007" data-cite="Loewer 2007">Barry Loewer, “Counterfactuals and the Second Law,” in <i>Causation, Physics, and the Constitution of Reality: Russell’s Republic Revisited</i>, ed. Huw Price and Richard Corry, Oxford University Press, 2007, 293–326.</li>
+  <li id="ref-loewer2012" data-cite="Loewer 2012">Barry Loewer, “Two Accounts of Laws and Time,” <i>Philosophical Studies</i> 160 (2012): 115–137.</li>
+  <li id="ref-stradis2021" data-cite="Stradis 2021">Athamos Stradis, “Memory, the Fork Asymmetry, and the Initial State,” <i>Synthese</i> 199 (2021): 9523–9547.</li>
+  <li id="ref-stradis2024" data-cite="Stradis 2024">Athamos Stradis, “Present Records of the Past Hypothesis,” <i>Synthese</i> 203 (2024): 214.</li>
+  <li id="ref-reichenbach1956" data-cite="Reichenbach 1956">Hans Reichenbach, <i>The Direction of Time</i>, University of California Press, 1956.</li>
+  <li id="ref-arntzenius1990" data-cite="Arntzenius 1990">Frank Arntzenius, “Physics and Common Causes,” <i>Synthese</i> 82 (1990): 77–96.</li>
+  <li id="ref-papineau1992" data-cite="Papineau 1992">David Papineau, “Can We Reduce Causal Direction to Probabilities?,” <i>PSA: Proceedings of the Biennial Meeting of the Philosophy of Science Association</i> 1992: 238–252.</li>
+  <li id="ref-frisch2005" data-cite="Frisch 2005">Mathias Frisch, <i>Inconsistency, Asymmetry, and Non-Locality: A Philosophical Investigation of Classical Electrodynamics</i>, Oxford University Press, 2005.</li>
+  <li id="ref-penrose1962" data-cite="Penrose and Percival 1962">Oliver Penrose and Ian C. Percival, “The Direction of Time,” <i>Proceedings of the Physical Society</i> 79 (1962): 605–616.</li>
+  <li id="ref-ebtekar2021" data-cite="Ebtekar 2021">Aram Ebtekar, “Information Dynamics and the Arrow of Time,” arXiv:2109.09709, 2021.</li>
+  <li id="ref-hitchcock2020" data-cite="Hitchcock and Rédei 2020">Christopher Hitchcock and Miklós Rédei, “Reichenbach’s Common Cause Principle,” in <i>The Stanford Encyclopedia of Philosophy</i>, ed. Edward N. Zalta, 2020.</li>
+  <li id="ref-wallace2023" data-cite="Wallace 2023">David Wallace, “The Logic of the Past Hypothesis,” in <i>The Probability Map of the Universe</i>, ed. Barry Loewer, Brad Weslake and Eric Winsberg, Harvard University Press, 2023, 76–109.</li>
+  <li id="ref-elga2001" data-cite="Elga 2001">Adam Elga, “Statistical Mechanics and the Asymmetry of Counterfactual Dependence,” <i>Philosophy of Science</i> 68 (2001): S313–S324.</li>
+  <li id="ref-earman2006" data-cite="Earman 2006">John Earman, “The ‘Past Hypothesis’: Not Even False,” <i>Studies in History and Philosophy of Modern Physics</i> 37 (2006): 399–430.</li>
+</ul>
+
+</article>
+
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.querySelector('article'), {delimiters: [{left: '\\[', right: '\\]', display: true}, {left: '\\(', right: '\\)', display: false}], trust: (c) => c.command === '\\htmlClass'})"></script>
+<script type="module">
+  import { squircle } from "./squircle.js";
+  import { cites } from "./cites.js?v=4";
+  squircle();
+  cites();
+
+  // Word count of the running text: body paragraphs only, so no captions,
+  // plan notes, equations, contents or references. Inline math is one word.
+  const words = [...document.querySelectorAll("article > p:not(.labl):not(.wordcount)")].reduce((n, p) => {
+    const c = p.cloneNode(true);
+    c.querySelectorAll(".katex").forEach((k) => k.replaceWith("x"));
+    c.querySelectorAll("a.cite").forEach((a) => a.replaceWith(" cite "));
+    const t = c.textContent.replace(/\\\(.*?\\\)/g, "x");
+    return n + (t.match(/\S+/g) || []).length;
+  }, 0);
+  const minutes = Math.max(1, Math.round(words / 230)); // ~230 wpm for prose
+  document.querySelector(".wordcount").textContent = `${words.toLocaleString()} words · ${minutes} min read`;
+
+  // Clips load near the viewport, play while visible, pause off screen;
+  // click toggles. Reduced motion: no autoplay, native controls.
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const videos = document.querySelectorAll("video[data-src]");
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) {
+      const v = e.target;
+      if (e.isIntersecting) {
+        if (!v.src) v.src = v.dataset.src;
+        if (!still && !v.dataset.paused) v.play().catch(() => {});
+      } else if (!v.paused) {
+        v.pause();
+      }
+    }
+  }, { rootMargin: "200px 0px" });
+  // Playback bar: a hairline along the foot of the clip showing how far through it is.
+  document.querySelectorAll("figure.playbar .media").forEach((m) => {
+    const v = m.querySelector("video");
+    const bar = document.createElement("div");
+    bar.className = "playbar-track";
+    bar.innerHTML = "<span></span>";
+    m.append(bar);
+    const fill = bar.firstChild;
+    const tick = () => {
+      if (v.duration) fill.style.transform = `scaleX(${v.currentTime / v.duration})`;
+      if (!v.paused) requestAnimationFrame(tick);
+    };
+    v.addEventListener("play", () => requestAnimationFrame(tick));
+    v.addEventListener("seeked", tick);
+  });
+  videos.forEach((v) => {
+    io.observe(v);
+    if (still) v.controls = true;
+    v.addEventListener("click", () => {
+      if (still) return;
+      if (v.paused) { delete v.dataset.paused; v.play(); }
+      else { v.dataset.paused = "1"; v.pause(); }
+    });
+  });
+</script>
+</body>
+</html>
